@@ -1,0 +1,29 @@
+version: "1.0"
+registry:
+  id: "example-registry"
+  description: "Illustrative registry; not a live runtime configuration."
+agents:
+  - id: "orchestrator"
+    name: "Orchestrator"
+    status: "example"
+    roles: ["orchestrator"]
+    capabilities: ["task-decomposition", "routing", "synthesis"]
+    skills: []
+    permissions_profile: "read-mostly"
+    memory_scopes: ["project-shared"]
+  - id: "developer"
+    name: "Developer"
+    status: "example"
+    roles: ["developer"]
+    capabilities: ["implementation", "debugging"]
+    skills: ["software-development"]
+    permissions_profile: "workspace-write"
+    memory_scopes: ["task", "project-shared"]
+  - id: "reviewer"
+    name: "Reviewer"
+    status: "example"
+    roles: ["reviewer"]
+    capabilities: ["code-review", "requirements-validation"]
+    skills: ["code-review"]
+    permissions_profile: "read-only"
+    memory_scopes: ["task", "project-shared"]
