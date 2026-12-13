@@ -3,7 +3,8 @@ registry:
   name: "example-multi-agent-team"
   description: "Illustrative UMAF agent registry; not an executable runtime configuration."
 agents:
-  - agent_id: orchestrator
+  - schema_version: "1.0.0"
+    agent_id: orchestrator
     display_name: "Orchestrator"
     version: "0.1.0"
     status: draft
@@ -14,7 +15,8 @@ agents:
     skills: []
     permission_profile: orchestration-limited
     owner: project-team
-  - agent_id: reviewer
+  - schema_version: "1.0.0"
+    agent_id: reviewer
     display_name: "Independent Reviewer"
     version: "0.1.0"
     status: draft
