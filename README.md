@@ -44,12 +44,13 @@ UMAF organizes the knowledge, contracts, configuration conventions, governance p
 
 ## Start here
 
-1. Read [the architecture overview](docs/architecture/overview.md).
-2. Review [core foundations](core/FOUNDATIONS.md).
-3. Understand the [agent lifecycle](agents/LIFECYCLE.md).
-4. Review [orchestration](orchestration/ORCHESTRATION.md) and [handoffs](orchestration/HANDOFF.md).
-5. Define tool permissions using the [security baseline](governance/security/BASELINE.md).
-6. Validate runtime-specific configuration before deployment.
+1. Follow the [getting started guide](docs/GETTING_STARTED.md).
+2. Read [the architecture overview](docs/architecture/overview.md).
+3. Review [core foundations](core/FOUNDATIONS.md).
+4. Understand the [agent lifecycle](agents/LIFECYCLE.md).
+5. Review [orchestration](orchestration/ORCHESTRATION.md) and [handoffs](orchestration/HANDOFF.md).
+6. Define tool permissions using the [security baseline](governance/security/BASELINE.md).
+7. Validate runtime-specific configuration before deployment.
 
 ## Compatibility and conventions
 
