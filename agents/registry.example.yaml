@@ -1,29 +1,38 @@
-version: "1.0"
+schema_version: "1.0.0"
 registry:
-  id: "example-registry"
-  description: "Illustrative registry; not a live runtime configuration."
+  name: "example-multi-agent-team"
+  description: "Illustrative UMAF agent registry; not an executable runtime configuration."
 agents:
-  - id: "orchestrator"
-    name: "Orchestrator"
-    status: "example"
-    roles: ["orchestrator"]
-    capabilities: ["task-decomposition", "routing", "synthesis"]
+  - agent_id: orchestrator
+    display_name: "Orchestrator"
+    version: "0.1.0"
+    status: draft
+    purpose: "Coordinate bounded tasks and validate workflow completion."
+    roles: [orchestrator]
+    runtime_adapter: null
+    capabilities: [task-decomposition, task-routing, synthesis]
     skills: []
-    permissions_profile: "read-mostly"
-    memory_scopes: ["project-shared"]
-  - id: "developer"
-    name: "Developer"
-    status: "example"
-    roles: ["developer"]
-    capabilities: ["implementation", "debugging"]
-    skills: ["software-development"]
-    permissions_profile: "workspace-write"
-    memory_scopes: ["task", "project-shared"]
-  - id: "reviewer"
-    name: "Reviewer"
-    status: "example"
-    roles: ["reviewer"]
-    capabilities: ["code-review", "requirements-validation"]
-    skills: ["code-review"]
-    permissions_profile: "read-only"
-    memory_scopes: ["task", "project-shared"]
+    permission_profile: orchestration-limited
+    owner: project-team
+  - agent_id: developer
+    display_name: "Developer"
+    version: "0.1.0"
+    status: draft
+    purpose: "Implement approved changes within a scoped workspace."
+    roles: [developer]
+    runtime_adapter: null
+    capabilities: [implementation, debugging]
+    skills: [software-development]
+    permission_profile: workspace-write
+    owner: project-team
+  - agent_id: reviewer
+    display_name: "Independent Reviewer"
+    version: "0.1.0"
+    status: draft
+    purpose: "Review artifacts against explicit acceptance criteria."
+    roles: [reviewer]
+    runtime_adapter: null
+    capabilities: [code-review, documentation-review, risk-identification]
+    skills: [code-review]
+    permission_profile: read-only-review
+    owner: project-team
