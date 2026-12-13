@@ -1,0 +1,27 @@
+schema_version: "1.0.0"
+registry:
+  name: "example-multi-agent-team"
+  description: "Illustrative UMAF agent registry; not an executable runtime configuration."
+agents:
+  - agent_id: orchestrator
+    display_name: "Orchestrator"
+    version: "0.1.0"
+    status: draft
+    purpose: "Coordinate bounded tasks and validate workflow completion."
+    roles: [orchestrator]
+    runtime_adapter: null
+    capabilities: [task-decomposition, task-routing, synthesis]
+    skills: []
+    permission_profile: orchestration-limited
+    owner: project-team
+  - agent_id: reviewer
+    display_name: "Independent Reviewer"
+    version: "0.1.0"
+    status: draft
+    purpose: "Review artifacts against explicit acceptance criteria."
+    roles: [reviewer]
+    runtime_adapter: null
+    capabilities: [code-review, documentation-review, risk-identification]
+    skills: []
+    permission_profile: read-only-review
+    owner: project-team
