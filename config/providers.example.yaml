@@ -1,0 +1,22 @@
+schema_version: "1.0.0"
+# Illustrative provider metadata only. Resolve credentials outside this file.
+providers:
+  - provider_id: example-provider
+    enabled: false
+    base_url: null
+    credential_env_var: EXAMPLE_PROVIDER_API_KEY
+    allowed_data_classes: [public, internal]
+    models:
+      - model_id: example-model
+        enabled: false
+        capabilities:
+          input_modalities: [text]
+          output_modalities: [text]
+          tool_calling: false
+          structured_output: false
+        limits:
+          context_window: null
+          max_output_tokens: null
+        verification:
+          source_url: null
+          checked_at: null
