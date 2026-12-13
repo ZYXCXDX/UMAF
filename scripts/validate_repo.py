@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate UMAF JSON/YAML configuration examples and selected contracts.
+"""Validate UMAF JSON/YAML examples and selected configuration contracts.
 
-This script checks syntax and schema shape only. It does not prove that a target
-agent runtime enforces permissions, policies, or workflow behavior.
+This checks syntax and declared schema shape only. It does not prove that a
+target agent runtime enforces permissions, policies, or workflow behavior.
 """
 from __future__ import annotations
 
@@ -36,46 +36,54 @@ def load_json(path: Path):
 
 
 def main() -> int:
-    json_files = sorted(ROOT.rglob("*.json"))
-    yaml_files = sorted([*ROOT.rglob("*.yaml"), *ROOT.rglob("*.yml")])
+    excluded = {".git", ".venv", "node_modules", "__pycache__"}
+    json_files = sorted(p for p in ROOT.rglob("*.json") if not excluded.intersection(p.parts))
+    yaml_files = sorted(
+        p for pattern in ("*.yaml", "*.yml")
+        for p in ROOT.rglob(pattern)
+        if not excluded.intersection(p.parts)
+    )
 
-    for path in json_files:
-        if any(part in {".git", ".venv", "node_modules"} for part in path.parts):
-            continue
-        load_json(path)
-
+    json_data = {path: load_json(path) for path in json_files}
     yaml_data = {}
     for path in yaml_files:
-        if any(part in {".git", ".venv", "node_modules"} for part in path.parts):
-            continue
         try:
             yaml_data[path] = yaml.safe_load(path.read_text(encoding="utf-8"))
         except Exception as exc:
             fail(path, f"invalid YAML: {exc}")
 
-    agent_schema_path = ROOT / "schemas" / "agent.schema.json"
-    agent_schema = load_json(agent_schema_path) if agent_schema_path.exists() else None
-    registry_path = ROOT / "config" / "agent-registry.example.yaml"
-    registry = yaml_data.get(registry_path)
-
-    if agent_schema and isinstance(registry, dict):
-        validator = Draft202012Validator(agent_schema)
-        agents = registry.get("agents", [])
-        if not isinstance(agents, list):
-            fail(registry_path, "agents must be an array")
-        else:
+    schema_path = ROOT / "schemas" / "agent.schema.json"
+    schema = json_data.get(schema_path)
+    if schema:
+        validator = Draft202012Validator(schema)
+        registries = [
+            ROOT / "config" / "agent-registry.example.yaml",
+            ROOT / "agents" / "registry.example.yaml",
+        ]
+        for registry_path in registries:
+            registry = yaml_data.get(registry_path)
+            if registry is None:
+                continue
+            if not isinstance(registry, dict):
+                fail(registry_path, "registry document must be an object")
+                continue
+            agents = registry.get("agents", [])
+            if not isinstance(agents, list):
+                fail(registry_path, "agents must be an array")
+                continue
             for index, agent in enumerate(agents):
                 for error in validator.iter_errors(agent):
-                    fail(registry_path, f"agents[{index}] {'.'.join(map(str, error.path))}: {error.message}")
+                    location = ".".join(map(str, error.path))
+                    fail(registry_path, f"agents[{index}] {location}: {error.message}")
 
     secret_patterns = [
         re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
         re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|secret)\s*[:=]\s*['\"][A-Za-z0-9_\-]{24,}"),
         re.compile(r"\bsk-[A-Za-z0-9]{24,}\b"),
     ]
-    text_files = [*ROOT.rglob("*.md"), *json_files, *yaml_files]
+    text_files = sorted({*ROOT.rglob("*.md"), *json_files, *yaml_files})
     for path in text_files:
-        if any(part in {".git", ".venv", "node_modules"} for part in path.parts):
+        if excluded.intersection(path.parts):
             continue
         try:
             content = path.read_text(encoding="utf-8")
@@ -92,7 +100,7 @@ def main() -> int:
         return 1
 
     print(f"UMAF validation passed: {len(json_files)} JSON and {len(yaml_files)} YAML files parsed.")
-    print("Agent registry entries conform to schemas/agent.schema.json.")
+    print("Agent registry examples conform to schemas/agent.schema.json where present.")
     print("No configured secret-pattern matches were detected.")
     print("Note: syntax/schema validation is not runtime or security certification.")
     return 0
