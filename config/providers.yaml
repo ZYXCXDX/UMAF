@@ -1,0 +1,63 @@
+schema_version: "1.0.0"
+routing:
+  policy: "hard-constraints-before-soft-ranking"
+  fallback_enabled: false
+  require_same_data_class: true
+  require_same_region: true
+  record_provider_switch: true
+  maximum_provider_switches_per_task: 1
+providers:
+  - provider_id: "primary-openai-compatible"
+    display_name: "Primary OpenAI-compatible Provider"
+    protocol: "openai-compatible"
+    enabled: false
+    base_url_env: "UMAF_PRIMARY_BASE_URL"
+    api_key_env: "UMAF_PRIMARY_API_KEY"
+    model_id_env: "UMAF_PRIMARY_MODEL"
+    region_env: "UMAF_PRIMARY_REGION"
+    allowed_data_classes: ["public", "internal"]
+    capabilities:
+      input_modalities: ["text"]
+      output_modalities: ["text"]
+      tool_calling: false
+      structured_output: false
+      streaming: false
+      cancellation: false
+    limits:
+      request_timeout_seconds: 90
+      maximum_output_tokens: null
+      context_window_tokens: null
+      requests_per_minute: null
+    data_handling:
+      approved: false
+      retention: "must-be-reviewed"
+      training_use: "must-be-reviewed"
+      residency: "must-be-reviewed"
+    fallback_provider_id: null
+  - provider_id: "fallback-openai-compatible"
+    display_name: "Fallback OpenAI-compatible Provider"
+    protocol: "openai-compatible"
+    enabled: false
+    base_url_env: "UMAF_FALLBACK_BASE_URL"
+    api_key_env: "UMAF_FALLBACK_API_KEY"
+    model_id_env: "UMAF_FALLBACK_MODEL"
+    region_env: "UMAF_FALLBACK_REGION"
+    allowed_data_classes: ["public", "internal"]
+    capabilities:
+      input_modalities: ["text"]
+      output_modalities: ["text"]
+      tool_calling: false
+      structured_output: false
+      streaming: false
+      cancellation: false
+    limits:
+      request_timeout_seconds: 90
+      maximum_output_tokens: null
+      context_window_tokens: null
+      requests_per_minute: null
+    data_handling:
+      approved: false
+      retention: "must-be-reviewed"
+      training_use: "must-be-reviewed"
+      residency: "must-be-reviewed"
+    fallback_provider_id: null

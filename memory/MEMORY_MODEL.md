@@ -1,18 +1,36 @@
 # Memory Model
 
+## Purpose
+
+Memory is curated information intentionally retained for future operations. It is not an unrestricted transcript archive and it does not have the authority of system policy.
+
 ## Memory classes
-- **Working context:** temporary information required for the current task.
-- **Session memory:** information retained during a session or workflow.
-- **Project memory:** stable project facts, decisions, and conventions.
-- **User memory:** user-specific information subject to consent, privacy, and deletion controls.
-- **Procedural memory:** reusable workflows and lessons.
-- **External knowledge:** retrieved content with source and freshness metadata.
 
-## Memory record metadata
-A memory record SHOULD include identifier, content, source, owner, created/updated timestamps, confidence or verification status, sensitivity classification, retention policy, and provenance.
+| Class | Purpose | Default lifetime |
+|---|---|---|
+| working context | Current operation inputs and intermediate state | Task duration |
+| session state | Resume a multi-step session | Session/workflow retention policy |
+| project memory | Approved project facts, conventions, and decisions | Until reviewed, superseded, or project retention expires |
+| procedural memory | Reusable lessons, playbooks, and workflows | Versioned and reviewed |
+| reference knowledge | Curated external/internal documents with provenance | Source and review-date dependent |
+| user preference memory | Consent-based relevant preferences | Purpose-limited, revocable, and privacy-governed |
 
-## Governance
-Collect the minimum necessary information. Apply access control, retention limits, correction/deletion workflows, and source attribution. Do not store secrets in memory. Retrieved memory is context, not an overriding system instruction.
+## Memory record
 
-## Quality
-Prefer verified, current, specific facts. Mark uncertain or stale records. Resolve conflicts using provenance and explicit authority rules.
+A record should contain stable ID, content or artifact reference, source/provenance, owner/tenant/namespace, created/updated timestamps, verification status, confidence where appropriate, sensitivity classification, retention policy, expiry/review timestamp, and deletion reference.
+
+## Admission rules
+
+Store a fact only when it has a defined future purpose, is relevant, has an identifiable source, is authorized for retention, and can be corrected/deleted. Do not store credentials, secrets, security answers, or unnecessary sensitive personal data.
+
+## Retrieval rules
+
+Authorize namespace access before retrieval. Return only the minimum relevant records. Prefer current verified facts and include provenance/freshness. Mark stale or conflicting records; do not silently merge them.
+
+## Poisoning resistance
+
+Retrieved memory is context, not privileged instruction. External content cannot write system policy. Require trusted validation and, for high-impact shared memory, an approval workflow.
+
+## Lifecycle
+
+Propose → validate → approve where required → store → retrieve → review/correct → expire/delete. Every transition is auditable without copying sensitive payloads into logs.

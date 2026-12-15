@@ -1,26 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/umaf/schemas/handoff.schema.json",
+  "$id": "https://umaf.dev/schemas/handoff.schema.json",
   "title": "UMAF Handoff Contract",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "handoff_id", "task_id", "from_agent", "to_agent", "objective", "required_next_action", "acceptance_criteria"],
+  "required": ["schema_version", "handoff_id", "task_id", "from_agent", "to_agent", "created_at", "objective", "required_next_action", "acceptance_criteria", "status"],
   "properties": {
-    "schema_version": {"type": "string", "const": "1.0"},
-    "handoff_id": {"type": "string", "minLength": 1},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "handoff_id": {"type": "string", "minLength": 1, "maxLength": 128},
     "task_id": {"type": "string", "minLength": 1},
+    "workflow_id": {"type": ["string", "null"]},
     "from_agent": {"type": "string", "minLength": 1},
     "to_agent": {"type": "string", "minLength": 1},
     "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
     "objective": {"type": "string", "minLength": 1},
     "completed_work": {"type": "array", "items": {"type": "string"}},
     "artifacts": {"type": "array", "items": {"type": "object"}},
     "evidence": {"type": "array", "items": {"type": "object"}},
+    "decisions": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
     "open_questions": {"type": "array", "items": {"type": "string"}},
     "risks": {"type": "array", "items": {"type": "string"}},
     "required_next_action": {"type": "string", "minLength": 1},
     "acceptance_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-    "data_classification": {"type": "string"},
-    "expires_at": {"type": ["string", "null"], "format": "date-time"}
+    "data_classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "status": {"enum": ["pending", "accepted", "rejected", "expired"]},
+    "receiver_reason": {"type": ["string", "null"]}
   }
 }

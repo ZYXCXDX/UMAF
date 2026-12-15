@@ -1,21 +1,19 @@
 # Architecture Decision Records
 
-Architecture decisions are durable records of choices that affect system boundaries, interoperability, security, or long-term maintenance.
+Architecture Decision Records (ADRs) preserve why a material design choice was made, what alternatives were considered, and what evidence would cause the choice to be revisited.
 
-## When to write an ADR
-Create an ADR when a decision:
-- Changes a normative contract or schema.
-- Introduces or removes a provider/runtime dependency.
-- Changes authorization, memory, or data handling.
-- Selects a coordination or persistence pattern.
-- Creates a meaningful compatibility or migration impact.
+## When an ADR is required
 
-## Process
-1. Describe context and constraints.
-2. State the decision and alternatives.
-3. Explain consequences and trade-offs.
-4. Include security/privacy impact.
-5. Define validation and revisit triggers.
-6. Link the ADR from affected documentation.
+Create or update an ADR when a change affects core entity or task/handoff/workflow contracts; provider, runtime, storage, or orchestration boundaries; permission, trust, privacy, memory, or retention semantics; schema compatibility; a platform adapter's supported behavior; or a material performance/reliability/cost trade-off.
 
-Use the template in templates/adr. Accepted ADRs are historical records; supersede them rather than silently rewriting the rationale.
+## Decision lifecycle
+
+Use the structure in `templates/adr/ADR_TEMPLATE.md`. Proposed decisions are not normative until accepted by the accountable owner. Accepted ADRs are historical records; use a superseding ADR rather than rewriting the original rationale.
+
+## Required contents
+
+An ADR must contain context, decision, alternatives, consequences, security/privacy impact, validation, owner, status, and revisit triggers. Link it from the affected contract and list migration impact.
+
+## Foundational decisions
+
+The current design assumes provider-neutral core contracts, external runtime enforcement of permissions, schema-backed configuration, evidence-based compatibility, minimum-necessary context, and human approval for high-impact side effects. Record any reversal or refinement as a dated ADR.

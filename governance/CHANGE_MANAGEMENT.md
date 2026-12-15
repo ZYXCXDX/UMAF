@@ -1,18 +1,34 @@
-# Change Management
+# Change Management Runbook
 
-## Change categories
-- Documentation-only
-- Schema or contract change
-- Adapter compatibility change
-- Permission or security policy change
-- Workflow behavior change
-- Breaking change
+This runbook turns the change-control policy into an operator procedure.
 
-## Required review
-Changes to schemas, permissions, data handling, routing, or handoff contracts SHOULD receive review from an owner familiar with the affected domain.
+## Intake
 
-## Versioning
-Use semantic versioning for published contracts where practical. Document migration steps for breaking changes. Keep examples and validators synchronized.
+Every request must identify the owner, business/technical reason, affected agents/workflows/tools/providers, target environment, intended outcome, urgency, and rollback expectation. Reject requests that do not identify an accountable owner.
 
-## Records
-Record rationale, affected modules, compatibility impact, validation evidence, approval, and rollback considerations.
+## Impact analysis
+
+Review:
+- Data classification, provider processing, region, and privacy impact.
+- Required permission changes and new external side effects.
+- Agent identity, role, capability, and routing eligibility.
+- Schema and configuration compatibility.
+- Workflow state migration and in-flight task behavior.
+- Observability, alerting, retention, and incident response.
+- Runtime/provider version changes and fallback behavior.
+
+## Approval gates
+
+Security owner approves permission, secret, sandbox, network, and MCP trust changes. Data owner approves new processing or retention. Workflow owner approves state/acceptance changes. Human release authority approves production publication or deployment.
+
+## Execution
+
+Use a versioned artifact, a staged rollout, pre-deployment checks, and a named operator. Preserve the prior known-good configuration and define stop conditions before rollout.
+
+## Rollback
+
+Stop new assignments, safely checkpoint/cancel in-flight tasks, revert configuration to the known-good version, reconcile side effects, and confirm monitoring returns to baseline. Do not roll back schemas while persisted data remains incompatible without a migration plan.
+
+## Closure
+
+Record deployment version, approval references, test evidence, observed result, incidents, rollback decision, and follow-up work.

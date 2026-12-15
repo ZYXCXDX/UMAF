@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umaf.dev/schemas/runtime.schema.json",
+  "title": "UMAF Runtime Safety Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "runtime"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "environment", "execution", "retries", "security", "approvals", "scheduling", "observability", "memory"],
+      "properties": {
+        "id": {"type": "string", "minLength": 3},
+        "environment": {"enum": ["development", "test", "staging", "production"]},
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_parallel_tasks", "max_delegation_depth", "max_workflow_duration_seconds", "default_task_timeout_seconds", "max_tool_calls_per_task", "require_task_owner", "require_acceptance_criteria"],
+          "properties": {
+            "max_parallel_tasks": {"type": "integer", "minimum": 1, "maximum": 100},
+            "max_delegation_depth": {"type": "integer", "minimum": 0, "maximum": 10},
+            "max_workflow_duration_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+            "default_task_timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+            "max_tool_calls_per_task": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "require_task_owner": {"const": true},
+            "require_acceptance_criteria": {"const": true}
+          }
+        },
+        "retries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_attempts_per_task", "max_total_attempts_per_workflow", "initial_backoff_seconds", "maximum_backoff_seconds", "retryable_errors", "never_retry_errors", "require_idempotency_for_side_effects"],
+          "properties": {
+            "max_attempts_per_task": {"type": "integer", "minimum": 1, "maximum": 10},
+            "max_total_attempts_per_workflow": {"type": "integer", "minimum": 1, "maximum": 50},
+            "initial_backoff_seconds": {"type": "number", "minimum": 0},
+            "maximum_backoff_seconds": {"type": "number", "minimum": 0},
+            "retryable_errors": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "never_retry_errors": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+            "require_idempotency_for_side_effects": {"const": true}
+          }
+        },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_authorization", "enforce_permissions_outside_model", "allow_prompt_inferred_permissions", "isolate_untrusted_code", "restrict_network_egress", "redact_secrets_from_telemetry", "reject_unclassified_data"],
+          "properties": {
+            "default_authorization": {"const": "deny"},
+            "enforce_permissions_outside_model": {"const": true},
+            "allow_prompt_inferred_permissions": {"const": false},
+            "isolate_untrusted_code": {"type": "boolean"},
+            "restrict_network_egress": {"type": "boolean"},
+            "redact_secrets_from_telemetry": {"const": true},
+            "reject_unclassified_data": {"const": true}
+          }
+        },
+        "approvals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["external_side_effects", "destructive_actions", "financial_actions", "publication_and_deployment", "permission_changes", "secret_access"],
+          "properties": {
+            "external_side_effects": {"const": "required"},
+            "destructive_actions": {"const": "required"},
+            "financial_actions": {"const": "required"},
+            "publication_and_deployment": {"const": "required"},
+            "permission_changes": {"const": "required"},
+            "secret_access": {"const": "required"}
+          }
+        },
+        "scheduling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["queue_fairness", "prevent_dependency_cycles", "require_single_writer_per_artifact", "cancellation_propagation"],
+          "properties": {
+            "queue_fairness": {"enum": ["fifo", "priority-with-aging", "aging"]},
+            "prevent_dependency_cycles": {"const": true},
+            "require_single_writer_per_artifact": {"const": true},
+            "cancellation_propagation": {"const": true}
+          }
+        },
+        "observability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "emit_task_events", "emit_tool_audit_events", "trace_correlation", "capture_raw_prompts", "capture_raw_tool_payloads", "retention_days"],
+          "properties": {
+            "enabled": {"const": true},
+            "emit_task_events": {"const": true},
+            "emit_tool_audit_events": {"const": true},
+            "trace_correlation": {"const": true},
+            "capture_raw_prompts": {"const": false},
+            "capture_raw_tool_payloads": {"const": false},
+            "retention_days": {"type": "integer", "minimum": 1, "maximum": 3650}
+          }
+        },
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_write_access", "enforce_namespace_isolation", "require_provenance", "require_expiry_or_review_date", "prohibit_secret_storage"],
+          "properties": {
+            "default_write_access": {"const": false},
+            "enforce_namespace_isolation": {"const": true},
+            "require_provenance": {"const": true},
+            "require_expiry_or_review_date": {"const": true},
+            "prohibit_secret_storage": {"const": true}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+schema_version: "1.0.0"
+registry:
+  id: "umaf-default-agents"
+  name: "UMAF Default Agent Team"
+  description: "A bounded multi-agent team for planning, research, implementation, verification, review, security, and documentation."
+  version: "1.0.0"
+  owner: "repository-maintainer"
+  default_permission_profile: "read-only"
+  permission_profiles:
+    read-only:
+      description: "Read approved task and project materials; no write or external side effects."
+      allowed_actions: ["read"]
+      data_classes: ["public", "internal"]
+    workspace-write:
+      description: "Modify files only inside the assigned workspace; no publication or deployment."
+      allowed_actions: ["read", "write"]
+      data_classes: ["public", "internal"]
+    review-only:
+      description: "Inspect artifacts and report findings; cannot modify implementation."
+      allowed_actions: ["read"]
+      data_classes: ["public", "internal", "confidential"]
+    security-review:
+      description: "Inspect approved security configurations and report findings; no secret-value access."
+      allowed_actions: ["read", "security-review"]
+      data_classes: ["public", "internal", "confidential"]
+    orchestrator-limited:
+      description: "Create tasks, route to eligible agents, and read task outputs; no direct side effects."
+      allowed_actions: ["read", "task-create", "task-route", "task-state"]
+      data_classes: ["public", "internal"]
+agents:
+  - schema_version: "1.0.0"
+    agent_id: "orchestrator"
+    display_name: "Orchestrator"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Coordinate bounded tasks, enforce workflow state transitions, route eligible agents, and verify completion evidence."
+    roles: ["orchestrator"]
+    capabilities: ["task-decomposition", "eligibility-routing", "dependency-management", "handoff-coordination", "completion-validation"]
+    skills: []
+    permission_profile: "orchestrator-limited"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "planner"
+    display_name: "Task Planner"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Turn approved requests into a dependency-aware plan with bounded tasks, owners, and measurable acceptance criteria."
+    roles: ["planner"]
+    capabilities: ["requirements-analysis", "task-decomposition", "dependency-planning", "risk-identification"]
+    skills: []
+    permission_profile: "read-only"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "research-analyst"
+    display_name: "Research Analyst"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Produce source-backed research briefs with provenance, date distinctions, corroboration, and explicit uncertainty."
+    roles: ["researcher"]
+    capabilities: ["source-discovery", "evidence-extraction", "fact-checking", "comparative-analysis", "citation-tracking"]
+    skills: ["structured-research"]
+    permission_profile: "read-only"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "developer"
+    display_name: "Implementation Agent"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Implement approved changes in a scoped workspace and return a traceable patch with validation evidence."
+    roles: ["developer"]
+    capabilities: ["code-editing", "debugging", "refactoring", "test-authoring"]
+    skills: []
+    permission_profile: "workspace-write"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "tester"
+    display_name: "Test Engineer"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Verify artifacts against acceptance criteria and report reproducible results without altering implementation."
+    roles: ["tester"]
+    capabilities: ["test-design", "test-execution", "regression-analysis", "failure-reproduction"]
+    skills: []
+    permission_profile: "review-only"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "reviewer"
+    display_name: "Independent Reviewer"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Independently inspect deliverables, risks, and test evidence against the original requirements."
+    roles: ["reviewer"]
+    capabilities: ["requirements-review", "code-review", "documentation-review", "acceptance-assessment"]
+    skills: []
+    permission_profile: "review-only"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "security-reviewer"
+    display_name: "Security Reviewer"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Review trust boundaries, permissions, data handling, secrets controls, external integrations, and security test evidence."
+    roles: ["security-reviewer"]
+    capabilities: ["threat-modeling", "permission-review", "data-flow-review", "security-test-design"]
+    skills: []
+    permission_profile: "security-review"
+    owner: "repository-maintainer"
+  - schema_version: "1.0.0"
+    agent_id: "documentation-agent"
+    display_name: "Documentation Agent"
+    version: "1.0.0"
+    status: "configured"
+    purpose: "Maintain accurate, navigable, complete documentation and keep cross-references synchronized with contracts and implementation."
+    roles: ["documentation-agent"]
+    capabilities: ["technical-writing", "documentation-audit", "link-validation", "change-documentation"]
+    skills: []
+    permission_profile: "workspace-write"
+    owner: "repository-maintainer"

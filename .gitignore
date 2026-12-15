@@ -1,33 +1,49 @@
-# Secrets and local configuration
+# Secrets and local environment state
 .env
 .env.*
 !.env.example
+secrets/
+credentials/
 *.pem
 *.key
 *.p12
 *.pfx
-secrets/
-credentials/
+*.keystore
 
-# Local runtime state
+# Local runtime data and logs
 .cache/
 .tmp/
 tmp/
 logs/
 *.log
 state/local/
+data/local/
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Node
+# Node-based tooling used by downstream adapters
 node_modules/
+.npm/
+
+# Build and generated output
+build/
+dist/
+coverage/
+site/
 
 # Editors and operating systems
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.swp
+*.swo

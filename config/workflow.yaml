@@ -1,0 +1,64 @@
+schema_version: "1.0.0"
+workflow:
+  workflow_id: "research-and-review"
+  version: "1.0.0"
+  status: "configured"
+  purpose: "Produce a source-backed research brief with independent verification and traceable acceptance evidence."
+  trigger: "manual"
+  data_classification: "public"
+  inputs:
+    required: ["research_question", "acceptance_criteria"]
+    optional: ["date_range", "geographic_scope", "source_constraints"]
+  steps:
+    - step_id: "intake"
+      agent_id: "orchestrator"
+      depends_on: []
+      objective: "Normalize the request, confirm scope, classify data, and create a bounded task."
+      timeout_seconds: 300
+      max_attempts: 1
+      approval_required: false
+      output_contract: "task.schema.json"
+    - step_id: "planning"
+      agent_id: "planner"
+      depends_on: ["intake"]
+      objective: "Decompose the question into answerable subquestions and define source criteria."
+      timeout_seconds: 300
+      max_attempts: 1
+      approval_required: false
+    - step_id: "research"
+      agent_id: "research-analyst"
+      depends_on: ["planning"]
+      objective: "Gather and cross-check evidence; record sources, dates, claims, and limitations."
+      timeout_seconds: 1200
+      max_attempts: 2
+      approval_required: false
+      output_contract: "research-brief"
+    - step_id: "verification"
+      agent_id: "reviewer"
+      depends_on: ["research"]
+      objective: "Verify claim-to-source traceability, source authority, date accuracy, and coverage."
+      timeout_seconds: 600
+      max_attempts: 1
+      approval_required: false
+      output_contract: "review-report"
+    - step_id: "synthesis"
+      agent_id: "orchestrator"
+      depends_on: ["verification"]
+      objective: "Produce the final research brief and report unresolved gaps or conflicts."
+      timeout_seconds: 300
+      max_attempts: 1
+      approval_required: false
+      output_contract: "final-response"
+  completion:
+    required_steps: ["intake", "planning", "research", "verification", "synthesis"]
+    require_all_acceptance_criteria: true
+    require_review_acceptance: true
+  failure:
+    max_total_attempts: 5
+    on_policy_denial: "block-and-escalate"
+    on_no_eligible_agent: "block-and-escalate"
+    on_timeout: "checkpoint-and-review"
+    on_reviewer_rejection: "one-bounded-revision"
+  approvals:
+    no_external_side_effects: true
+    require_human_approval_for_publication: true

@@ -1,21 +1,30 @@
-## Purpose
-<!-- What problem does this change solve? -->
+## Change summary
 
-## Scope
-<!-- List the modules and files affected. -->
+Describe the problem, intended outcome, and chosen approach.
 
-## Design and compatibility
-<!-- Explain contract, schema, adapter, or migration impact. -->
+## Scope and ownership
 
-## Validation
-- [ ] Markdown links checked
-- [ ] JSON/YAML examples validated
-- [ ] Relevant schemas/examples checked
-- [ ] Security and privacy implications reviewed
-- [ ] Runtime compatibility claims include version and evidence
+- **Affected modules:** list every affected directory.
+- **Contract owner:** identify the domain owner responsible for the change.
+- **Related issue or decision:** link the tracking issue or architecture decision record.
 
-## Risk and approvals
-<!-- Describe side effects, permissions, data handling, and required approval. -->
+## Compatibility and migration
+
+State whether the change is documentation-only, backward compatible, schema-breaking, adapter-specific, or runtime-behavior-changing. Include migration instructions for renamed fields, changed states, or removed files.
+
+## Validation evidence
+
+- [ ] `python scripts/validate_repo.py` passes locally.
+- [ ] JSON Schema changes are validated against every canonical configuration that uses them.
+- [ ] Relative Markdown links and file references resolve.
+- [ ] Agent Skill frontmatter is valid and the folder name matches the skill name.
+- [ ] Runtime-specific claims name a tested version and provide evidence.
+- [ ] Failure, cancellation, and approval paths are considered where relevant.
+
+## Security, privacy, and operations
+
+Explain permission changes, data classes, external side effects, secret handling, audit impact, failure recovery, and rollback behavior. State why any new permission is necessary and how it is constrained.
 
 ## Known limitations
-<!-- What has not been tested or verified? -->
+
+List checks not run, unsupported runtimes, unresolved risks, and follow-up work. Do not mark an item complete without evidence.

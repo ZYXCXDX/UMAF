@@ -1,0 +1,54 @@
+schema_version: "1.0.0"
+runtime:
+  id: "umaf-controlled-runtime"
+  environment: "development"
+  execution:
+    max_parallel_tasks: 3
+    max_delegation_depth: 2
+    max_workflow_duration_seconds: 3600
+    default_task_timeout_seconds: 900
+    max_tool_calls_per_task: 30
+    require_task_owner: true
+    require_acceptance_criteria: true
+  retries:
+    max_attempts_per_task: 2
+    max_total_attempts_per_workflow: 5
+    initial_backoff_seconds: 2
+    maximum_backoff_seconds: 30
+    retryable_errors: ["provider_unavailable", "rate_limited", "transient_network"]
+    never_retry_errors: ["unauthorized", "policy_denied", "invalid_input", "human_rejected"]
+    require_idempotency_for_side_effects: true
+  security:
+    default_authorization: "deny"
+    enforce_permissions_outside_model: true
+    allow_prompt_inferred_permissions: false
+    isolate_untrusted_code: true
+    restrict_network_egress: true
+    redact_secrets_from_telemetry: true
+    reject_unclassified_data: true
+  approvals:
+    external_side_effects: "required"
+    destructive_actions: "required"
+    financial_actions: "required"
+    publication_and_deployment: "required"
+    permission_changes: "required"
+    secret_access: "required"
+  scheduling:
+    queue_fairness: "aging"
+    prevent_dependency_cycles: true
+    require_single_writer_per_artifact: true
+    cancellation_propagation: true
+  observability:
+    enabled: true
+    emit_task_events: true
+    emit_tool_audit_events: true
+    trace_correlation: true
+    capture_raw_prompts: false
+    capture_raw_tool_payloads: false
+    retention_days: 30
+  memory:
+    default_write_access: false
+    enforce_namespace_isolation: true
+    require_provenance: true
+    require_expiry_or_review_date: true
+    prohibit_secret_storage: true

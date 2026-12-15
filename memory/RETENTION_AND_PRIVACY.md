@@ -1,18 +1,31 @@
-# Memory Retention and Privacy
+# Memory Privacy Controls
 
-## Principles
-Collect only what is needed, retain it only as long as justified, and make ownership and provenance visible.
+## Privacy principles
 
-## Lifecycle
-1. Capture with source and purpose.
-2. Classify sensitivity.
-3. Validate relevance and accuracy.
-4. Store in an approved namespace.
-5. Reassess freshness and conflicts.
-6. Expire, correct, or delete according to policy.
-
-## Access
-Use namespace-level access controls. Agent access should be task-scoped where possible. Do not expose one user's memory to another user or unrelated workflow.
+Collect the minimum necessary information, use it only for the declared purpose, restrict retrieval to authorized scopes, retain it only as long as justified, and provide a correction/deletion path.
 
 ## Sensitive information
-Do not store passwords, API keys, authentication tokens, private keys, or security answers. Avoid retaining sensitive personal data unless explicitly necessary, authorized, and protected by applicable policy.
+
+Do not store passwords, API keys, authentication tokens, private keys, session cookies, security answers, or other credentials. Avoid retaining sensitive personal data unless explicitly necessary, authorized, proportionate, and protected by the organization's policy and applicable law.
+
+## Access separation
+
+Use tenant/project/user namespaces and enforce access before retrieval. Agents must not retrieve another user's memory or unrelated project records. Search systems and vector indexes must enforce the same access model as the primary store.
+
+## Privacy review
+
+Before enabling new memory capture, answer:
+- What exact purpose requires retention?
+- Which fields are necessary?
+- Who is the data owner and who can access it?
+- Which provider/store/region processes the data?
+- How long is it kept and how is it deleted?
+- Can the purpose be achieved with an artifact reference or redacted summary instead?
+
+## Subject requests
+
+Authenticate the requester, determine which memory scopes are controlled by the deployment, and process correction/export/deletion through the authorized workflow. Explain backup/retention limits accurately; never claim deletion is complete before all applicable stores are addressed.
+
+## Audit
+
+Audit the request and operation metadata, not the sensitive content. Keep privacy incident records separate from ordinary agent memory.

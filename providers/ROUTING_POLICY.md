@@ -1,16 +1,34 @@
 # Provider and Model Routing Policy
 
-## Routing objectives
-Choose an eligible deployment that satisfies hard constraints before optimizing cost, latency, quality, availability, or throughput.
+## Objective
+
+Select an eligible provider/model deployment that satisfies hard constraints before optimizing quality, cost, latency, availability, or throughput.
 
 ## Hard constraints
-Check modality, context needs, structured-output requirements, data residency, provider approval, safety policy, tool support, and budget ceilings.
 
-## Soft preferences
-Use task-specific evaluation results, latency targets, cost limits, availability, and workload balancing. Do not use a single generic model ranking for all task classes.
+Check:
+- Input/output modality and required content type.
+- Context and output limits with safety margin.
+- Required tool/function semantics and structured output.
+- Data classification, approved provider, region, retention, and training terms.
+- Safety/refusal requirements and contractual restrictions.
+- Budget ceiling and runtime compatibility.
+- Provider health and quota availability.
+
+A candidate failing any hard constraint is excluded; do not trade security or data handling for cost or speed.
+
+## Soft ranking
+
+Rank remaining deployments using task-class evaluation results first, then operational latency/availability/cost and workload constraints. Weights must be documented per workflow class. A generic model leaderboard is not a routing policy.
+
+## Capability-aware routing
+
+Use simple deployments for tasks whose acceptance criteria they can reliably meet; use stronger capabilities only when the task requires them. Verify the selected deployment against evaluation history and current availability.
 
 ## Fallback
-Fallback candidates must be approved for the same data classification and capability requirements. Track the selected and fallback deployment, reason, and observed outcome.
 
-## API keys and credentials
-Store credentials outside repository files. Use separate scoped credentials when feasible. Never rotate, disable, or select a user's key without explicit authorization and an approved workflow.
+Fallback candidates must meet the same hard constraints and be declared in policy. The fallback deployment and reason must be recorded. If no eligible candidate remains, block and escalate.
+
+## Credentials
+
+Keep credentials in a secret manager or environment. Credentials are not routing signals and their availability does not imply authorization to use them.

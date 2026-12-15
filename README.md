@@ -1,99 +1,94 @@
 # Universal Multi-Agent Framework (UMAF)
 
-> A comprehensive, enterprise-oriented, provider-neutral framework for designing, documenting, configuring, evaluating, governing, and operating interoperable multi-agent systems.
+UMAF is a provider-neutral reference framework for designing, configuring, governing, evaluating, and operating multi-agent systems. It combines normative contracts, operational procedures, schemas, canonical configuration, reusable skills, worked scenarios, and platform adapters.
 
-**Repository:** ZYXCXDX/UMAF · **Visibility:** Private · **Default branch:** main  
-**Scope:** Comprehensive + Enterprise-oriented  
-**Maturity:** Foundation / evolving reference framework  
-**Assurance note:** Not an audit, certification, or compliance attestation.
+**Repository:** ZYXCXDX/UMAF · **Default branch:** main · **Scope:** Comprehensive and enterprise-oriented · **Maturity:** Maintained framework foundation.
 
-## Purpose
+> Enterprise-oriented describes the depth of governance and operations guidance. UMAF is not a certification, audit opinion, security guarantee, or regulatory compliance attestation.
 
-UMAF organizes the shared knowledge, contracts, configuration conventions, governance practices, and reusable templates needed to design multi-agent systems across model providers and agent runtimes. It separates portable concepts from runtime-specific configuration and executable enforcement.
+## What UMAF provides
 
-The framework is deliberately modular. Teams may adopt individual modules while preserving explicit boundaries for identity, permissions, orchestration, memory, tools, evaluation, and operations.
+- Shared domain model for agents, roles, capabilities, tasks, workflows, tools, skills, providers, memory, and handoffs.
+- Lifecycle and orchestration contracts with routing, concurrency, cancellation, recovery, and human approval.
+- Provider and tool integration boundaries, including MCP trust controls.
+- Governed memory and context model.
+- Security, access control, data governance, risk, change control, observability, evaluation, and operations procedures.
+- JSON Schemas and canonical YAML configuration under `schemas/` and `config/`.
+- A usable Agent Skill package under `skills/structured-research/`.
+- Repository validation and GitHub Actions checks.
+- Runtime mapping notes for Codex, Claude Code, Gemini CLI, and general coding agents.
 
-## Core principles
+## Core design rules
 
-- **Provider-neutral by design:** keep shared concepts independent of one model vendor.
-- **Runtime-aware, not runtime-magical:** a file has no operational effect unless a runtime, loader, adapter, or application reads it.
-- **Least privilege:** scope tools, credentials, data access, memory, and delegation.
-- **Human oversight:** require approval for consequential, destructive, or externally visible actions.
-- **Traceability:** record task ownership, handoffs, decisions, evaluations, and changes.
-- **Composable adoption:** modules can be adopted independently.
-- **Validated configuration:** machine-readable files should have schemas and automated checks.
-- **Secure defaults:** never commit secrets, private user data, or production credentials.
-- **Evidence-based compatibility:** distinguish documented mappings from schema validation and runtime-tested behavior.
+1. **Separate responsibility from authority.** Roles, prompts, and skills describe work; only the runtime can enforce permissions.
+2. **Treat content as untrusted by default.** User input, retrieved material, memory, model output, and tool output do not grant authority.
+3. **Constrain delegation.** A child agent receives only task-scoped context and permissions.
+4. **Make completion evidence-based.** Every task has observable acceptance criteria and evidence.
+5. **Keep side effects controlled.** Destructive or external actions need idempotency, audit, and human approval.
+6. **Preserve portability honestly.** A common YAML shape does not make runtimes behaviorally equivalent.
+7. **Keep secrets outside Git.** Configurations reference environment variables or a secret manager; never store credential values here.
 
-## Architecture map
+## Repository map
 
-| Area | Responsibility |
+| Directory | Operational purpose |
 |---|---|
-| core/ | Foundations, terminology, conformance, and interoperability |
-| agents/ | Agent specifications, roles, lifecycle, registry, and templates |
-| orchestration/ | Task contracts, routing, delegation, handoffs, scheduling, and recovery |
-| skills/ | Skill governance and authoring templates |
-| memory/ | Context, memory governance, retention, and privacy |
-| providers/ | Provider abstraction, model capabilities, routing, and failover |
-| tools/ | Tool contracts, governance, and MCP integration guidance |
-| workflows/ | Workflow specification and design patterns |
-| governance/ | Security, access control, risk, data governance, change control, and readiness |
-| observability/ | Events, logs, traces, metrics, audit, and service objectives |
-| evaluation/ | Quality, safety, reliability, red-team, and performance evaluation |
-| testing/ | Test strategy, scenarios, fixtures, and acceptance |
-| schemas/ | JSON Schema contracts for portable configuration and interchange |
-| config/ | Illustrative YAML configuration examples |
-| adapters/ | Platform-specific instruction and configuration bridges |
-| templates/ | Starter templates for agents, tasks, handoffs, skills, and ADRs |
-| examples/ | Conceptual workflow and system patterns |
-| scripts/ | Repository validation utilities |
-| docs/ | Architecture, onboarding, operations, and versioning |
-| .github/ | Contribution templates and automated validation |
+| `core/` | Canonical concepts, terminology, interoperability, and conformance |
+| `agents/` | Agent specification, roles, lifecycle, registry, and profiles |
+| `orchestration/` | Task lifecycle, routing, handoffs, scheduling, and recovery |
+| `skills/` | Skill authoring and usable Agent Skill packages |
+| `memory/` | Context selection, memory governance, retention, and privacy |
+| `providers/` | Provider adapter contract, capability records, routing, and failover |
+| `tools/` | Tool contracts, MCP integration, and authorization expectations |
+| `workflows/` | Workflow contract and design requirements |
+| `config/` | Canonical agent, provider, runtime, and workflow configuration |
+| `schemas/` | JSON Schema contracts used by the validator |
+| `governance/` | Security, access, risk, data, change, incident, and enterprise readiness |
+| `observability/` | Events, logs, traces, metrics, audit, and SLOs |
+| `evaluation/` | Quality evaluation and controlled adversarial test cases |
+| `testing/` | Test strategy and acceptance gates |
+| `adapters/` | Platform-specific mappings and compatibility records |
+| `templates/` | Completed starter records for common framework artifacts |
+| `examples/` | Worked end-to-end reference scenarios |
+| `scripts/` | Repository validation and maintenance utilities |
+| `.github/` | Pull request conventions and automated validation |
 
-## Start here
+## Start in the right order
 
-1. [Getting started](docs/START_HERE.md)
-2. [Architecture overview](docs/architecture/overview.md)
-3. [Core foundations](core/FOUNDATIONS.md), [terminology](core/TERMINOLOGY.md), [conformance](core/CONFORMANCE.md), and [interoperability](core/INTEROPERABILITY.md)
-4. [Agent specification](agents/AGENT_SPEC.md), [roles](agents/ROLES.md), [lifecycle](agents/LIFECYCLE.md), and [registry](agents/REGISTRY.md)
-5. [Orchestration](orchestration/ORCHESTRATION.md), [task contract](orchestration/TASK_CONTRACT.md), [routing](orchestration/ROUTING.md), [handoffs](orchestration/HANDOFF.md), and [recovery](orchestration/FAILURE_RECOVERY.md)
-6. [Skill governance](skills/SKILL_GOVERNANCE.md), [memory governance](memory/MEMORY_GOVERNANCE.md), and [provider abstraction](providers/PROVIDER_ABSTRACTION.md)
-7. [Tool contract](tools/TOOL_CONTRACT.md), [tool policy](tools/TOOLS_POLICY.md), and [MCP guidance](tools/MCP_GUIDANCE.md)
-8. [Security baseline](governance/security/BASELINE.md), [access control](governance/ACCESS_CONTROL.md), and [enterprise readiness](governance/ENTERPRISE_READINESS.md)
+1. Read [Getting Started](docs/GETTING_STARTED.md) and [Architecture](docs/architecture/overview.md).
+2. Adopt the [core foundations](core/FOUNDATIONS.md), [terminology](core/TERMINOLOGY.md), and [conformance model](core/CONFORMANCE.md).
+3. Configure agents using [Agent Specification](agents/AGENT_SPEC.md), [Agent Registry](agents/REGISTRY.md), and [config/agent-registry.yaml](config/agent-registry.yaml).
+4. Configure runtime limits and workflow state using [config/runtime.yaml](config/runtime.yaml) and [config/workflow.yaml](config/workflow.yaml).
+5. Configure provider connections in [config/providers.yaml](config/providers.yaml). Add credentials only to the environment or a secret manager.
+6. Apply [tool governance](tools/TOOLS_POLICY.md), [security baseline](governance/security/BASELINE.md), and [data governance](governance/DATA_GOVERNANCE.md) before enabling tools.
+7. Review the [structured research skill](skills/structured-research/SKILL.md).
+8. Run repository validation and the target runtime's contract and integration tests.
 
-## Configuration and validation
+## Validate this repository
 
-Examples live in config/ and schemas/. They are illustrative and must be adapted to the consuming runtime. Credentials must be injected from an approved secret manager or environment; they must never be committed.
-
-Install development dependencies and run:
+Requires Python 3.10 or newer.
 
 ```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python scripts/validate_repo.py
 ```
 
-The GitHub Actions workflow in .github/workflows/validate.yml validates JSON/YAML syntax, selected schema contracts, and configured secret patterns. This does not test runtime behavior or certify security.
+GitHub Actions runs the same repository validation on pushes and pull requests to `main`. A passing repository validation checks documentation and configuration consistency; it does not execute a provider, launch agents, or prove deployment security.
 
-## Compatibility model
+## Runtime and platform compatibility
 
-UMAF distinguishes conceptual, documentary, schema-level, adapter-level, runtime-tested, and operationally verified portability. A matching filename does not guarantee matching discovery behavior. AGENTS.md, CLAUDE.md, GEMINI.md, and SKILL.md are recognized only by runtimes that implement their respective conventions.
+UMAF's contracts are platform-neutral. Instruction discovery is not. Codex uses the AGENTS.md convention; Gemini CLI uses configurable context files, defaulting to GEMINI.md; Claude Code uses CLAUDE.md and supports AGENTS.md in supported configurations. Agent Skills use a folder containing SKILL.md, but individual runtimes can differ in supported optional features.
 
-See [adapter compatibility](adapters/COMPATIBILITY.md) and the [compatibility matrix](adapters/COMPATIBILITY_MATRIX.md). Every compatibility claim should name the target version and evidence.
+See [adapter compatibility](adapters/COMPATIBILITY.md), [the compatibility matrix](adapters/COMPATIBILITY_MATRIX.md), and the official links in each adapter guide. Compatibility entries must identify the exact target version and evidence. Documentation mappings are not runtime tests.
 
-## Enterprise-oriented scope
+## Enterprise adoption
 
-The repository includes governance guidance for security, access control, data classification, risk management, change control, memory retention, observability, evaluation, incident readiness, and operational resilience. These documents are design guidance and starter controls. A consuming organization must implement, verify, and continuously operate the controls in its own environment.
+UMAF supplies a control framework and an evidence model. A deploying organization still needs accountable owners, implementation evidence, threat modeling, legal/privacy review, incident response, retention enforcement, provider approvals, operational SLOs, and independent assurance appropriate to its risk.
 
-UMAF is **not** a certification, audit opinion, legal interpretation, or guarantee of compliance with any regulation or security framework.
-
-## Security
-
-Read [SECURITY.md](SECURITY.md) and the [security baseline](governance/security/BASELINE.md). Never commit API keys, access tokens, passwords, private keys, personal data, or credential-bearing URLs. Use placeholders and environment-variable references in examples.
-
-## Project status and non-goals
-
-UMAF currently provides documentation, schemas, examples, validation utilities, and starter conventions. It is not itself an agent runtime, hosted orchestration service, model gateway, or permission enforcement engine. Provider integrations and executable orchestration must be implemented and tested in the consuming system.
+See [Enterprise Readiness](governance/ENTERPRISE_READINESS.md) and the [incident response runbook](governance/INCIDENT_RESPONSE.md). Do not claim compliance with a standard merely because a project uses UMAF.
 
 ## License
 
-No open-source license has been selected. Unless and until a license is added, all rights are reserved by the repository owner.
+No open-source license has been granted in this repository. All rights remain with the repository owner until a license is explicitly added.

@@ -1,23 +1,34 @@
-# Change Control
+# Change Control Policy
 
-## Changes in scope
-Apply change control to agent instructions, skills, provider/model routing, tools, MCP servers, permissions, memory policies, schemas, workflows, and deployment configuration.
+## Scope
+
+Apply change control to agent instructions, skills, providers/models, tools, MCP servers, permission profiles, memory policies, schemas, workflows, runtime settings, and deployment configuration.
+
+## Change classification
+
+| Class | Examples | Required review |
+|---|---|---|
+| Editorial | Typo, link, clarification without normative change | Documentation owner |
+| Contract | Required fields, states, acceptance semantics | Domain owner and adapter review |
+| Configuration | Provider, registry, workflow, runtime limits | Configuration owner and test evidence |
+| Security | Permissions, secrets, sandbox, network, data classes | Security owner and explicit approval |
+| Operational | SLO, monitoring, retention, incident process | Operations and data owner |
+| Breaking | Incompatible schema/state behavior or removed mapping | Major-version and migration review |
 
 ## Change record
-Each material change SHOULD include:
-- Change ID and owner.
-- Description and rationale.
-- Affected agents, tools, data, and environments.
-- Risk and privacy assessment.
-- Compatibility and migration impact.
-- Validation and evaluation evidence.
-- Approval status and rollback plan.
 
-## Review requirements
-Security-sensitive changes require security review. Permission expansion and new external side effects require explicit approval. Changes to a workflow's completion conditions require acceptance criteria review.
+A material change must record ID, owner, reason, affected components, risk/privacy assessment, compatibility impact, validation evidence, approvals, rollout plan, and rollback procedure.
 
 ## Release process
-Use versioned artifacts, staged rollout, monitoring, and rollback. Preserve previous known-good configuration. Do not make unreviewed live changes from an agent conversation.
+
+1. Create a scoped change proposal and acceptance criteria.
+2. Update canonical contracts, schemas, configs, and dependent docs together.
+3. Run repository validation and relevant unit/contract/integration/security tests.
+4. Review the diff and permissions.
+5. Obtain required approvals.
+6. Deploy through a staged rollout with monitoring.
+7. Confirm post-deployment behavior and preserve the release record.
 
 ## Emergency changes
-Emergency changes may use an expedited path only with a documented reason, accountable approver, bounded scope, and post-change review.
+
+An emergency path requires documented reason, accountable approver, bounded scope, time limit, and retrospective review. Emergency handling does not justify deleting audit history or storing secrets in code.

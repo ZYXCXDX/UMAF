@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umaf.dev/schemas/audit-event.schema.json",
+  "title": "UMAF Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "timestamp", "event_type", "actor_type", "actor_id", "action", "decision", "outcome"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "event_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "event_type": {"type": "string", "minLength": 1},
+    "actor_type": {"enum": ["user", "agent", "service", "operator", "system"]},
+    "actor_id": {"type": "string", "minLength": 1},
+    "action": {"type": "string", "minLength": 1},
+    "resource_type": {"type": ["string", "null"]},
+    "resource_id": {"type": ["string", "null"]},
+    "task_id": {"type": ["string", "null"]},
+    "workflow_id": {"type": ["string", "null"]},
+    "trace_id": {"type": ["string", "null"]},
+    "decision": {"enum": ["allow", "deny", "approve", "reject", "complete", "error"]},
+    "reason_code": {"type": ["string", "null"]},
+    "policy_version": {"type": ["string", "null"]},
+    "approval_reference": {"type": ["string", "null"]},
+    "outcome": {"enum": ["success", "denied", "failed", "partial", "unknown"]},
+    "environment": {"enum": ["development", "test", "staging", "production"]}
+  }
+}

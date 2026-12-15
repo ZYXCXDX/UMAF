@@ -1,28 +1,33 @@
 # Conformance and Compatibility
 
-## Purpose
-UMAF uses explicit conformance levels to avoid overstating interoperability.
-
 ## Conformance levels
-1. **L0 — Referenced:** concepts are mentioned, but no complete mapping exists.
-2. **L1 — Documented:** human-readable contracts and operating guidance exist.
-3. **L2 — Schema-validated:** configuration validates against published schemas.
-4. **L3 — Adapter-mapped:** a maintained adapter translates UMAF concepts into a target platform.
-5. **L4 — Runtime-tested:** automated tests verify behavior against a named runtime and version.
-6. **L5 — Operationally verified:** deployment evidence, monitoring, security review, and operational acceptance exist.
 
-A system MUST identify the level it has achieved. A higher level requires evidence for all lower levels.
+| Level | Name | Evidence required |
+|---|---|---|
+| L0 | Referenced | The relevant UMAF concept is identified |
+| L1 | Documented | A mapping, operating procedure, and limitations are documented |
+| L2 | Schema-validated | Configurations validate against the published schema and semantic checks |
+| L3 | Adapter-mapped | A maintained adapter translates the contract for a named platform/version |
+| L4 | Runtime-tested | Automated tests verify behavior on the named runtime/version |
+| L5 | Operationally verified | Deployment controls, monitoring, security review, incident response, and operational acceptance are evidenced |
 
-## Compatibility statement template
-- Target platform and version:
-- UMAF profile/version:
-- Supported capabilities:
-- Unsupported capabilities:
-- Configuration mapping:
-- Security boundary:
-- Validation method:
-- Last verified date:
-- Known limitations:
+A system MUST report only the highest level supported by complete evidence at all lower levels. L5 is deployment-specific and cannot be inherited simply by adopting this repository.
 
-## Versioning
-Changes to normative contracts or schemas require a compatibility assessment. Breaking changes SHOULD increment the relevant major version and include migration notes. Runtime-specific behavior belongs in adapter documentation.
+## Conformance statement
+
+A conformance record must identify:
+- UMAF contract and schema version.
+- Target runtime, provider, and exact versions.
+- Supported and unsupported capabilities.
+- Data classes and regions permitted.
+- Permission and approval mapping.
+- Test commands, expected outcomes, and observed evidence.
+- Verification date, owner, and known gaps.
+
+## Validation boundaries
+
+JSON Schema validates structure and declared constraints. Semantic validation checks relationships and cross-file consistency. Runtime tests check execution behavior. Operational verification checks deployment controls. None of these alone proves legal or regulatory compliance.
+
+## Change management
+
+A normative or schema change requires compatibility analysis, a migration path, and adapter review. Breaking changes use a major version for the affected contract.

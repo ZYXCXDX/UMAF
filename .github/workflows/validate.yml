@@ -10,11 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.ref }}
+  group: umaf-validation-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate:
+  repository-validation:
+    name: Repository contracts and documentation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,5 +29,5 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Install validation dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Validate JSON, YAML, schemas, and secret patterns
+      - name: Validate repository files and cross-references
         run: python scripts/validate_repo.py

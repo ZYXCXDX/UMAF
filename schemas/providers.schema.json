@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umaf.dev/schemas/providers.schema.json",
+  "title": "UMAF Provider Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "routing", "providers"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "fallback_enabled", "require_same_data_class", "require_same_region", "record_provider_switch", "maximum_provider_switches_per_task"],
+      "properties": {
+        "policy": {"const": "hard-constraints-before-soft-ranking"},
+        "fallback_enabled": {"type": "boolean"},
+        "require_same_data_class": {"type": "boolean", "const": true},
+        "require_same_region": {"type": "boolean", "const": true},
+        "record_provider_switch": {"type": "boolean", "const": true},
+        "maximum_provider_switches_per_task": {"type": "integer", "minimum": 0, "maximum": 3}
+      }
+    },
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider_id", "display_name", "protocol", "enabled", "base_url_env", "api_key_env", "model_id_env", "region_env", "allowed_data_classes", "capabilities", "limits", "data_handling", "fallback_provider_id"],
+        "properties": {
+          "provider_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$"},
+          "display_name": {"type": "string", "minLength": 2},
+          "protocol": {"enum": ["openai-compatible", "anthropic-messages", "google-generative-language", "custom-adapter"]},
+          "enabled": {"type": "boolean"},
+          "base_url_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "api_key_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "model_id_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "region_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "allowed_data_classes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["public", "internal", "confidential", "restricted"]}},
+          "capabilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input_modalities", "output_modalities", "tool_calling", "structured_output", "streaming", "cancellation"],
+            "properties": {
+              "input_modalities": {"type": "array", "minItems": 1, "items": {"enum": ["text", "image", "audio", "video", "file"]}},
+              "output_modalities": {"type": "array", "minItems": 1, "items": {"enum": ["text", "image", "audio", "video", "file"]}},
+              "tool_calling": {"type": "boolean"},
+              "structured_output": {"type": "boolean"},
+              "streaming": {"type": "boolean"},
+              "cancellation": {"type": "boolean"}
+            }
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["request_timeout_seconds", "maximum_output_tokens", "context_window_tokens", "requests_per_minute"],
+            "properties": {
+              "request_timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+              "maximum_output_tokens": {"type": ["integer", "null"], "minimum": 1},
+              "context_window_tokens": {"type": ["integer", "null"], "minimum": 1},
+              "requests_per_minute": {"type": ["integer", "null"], "minimum": 1}
+            }
+          },
+          "data_handling": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["approved", "retention", "training_use", "residency"],
+            "properties": {
+              "approved": {"type": "boolean"},
+              "retention": {"type": "string", "minLength": 3},
+              "training_use": {"type": "string", "minLength": 3},
+              "residency": {"type": "string", "minLength": 3}
+            }
+          },
+          "fallback_provider_id": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

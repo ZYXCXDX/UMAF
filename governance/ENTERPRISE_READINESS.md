@@ -1,23 +1,32 @@
-# Enterprise Readiness Guidance
+# Enterprise Readiness Framework
 
-## Status
-UMAF is an enterprise-oriented framework foundation. This repository is not a certification, audit opinion, compliance attestation, or guarantee that a consuming deployment meets any particular regulatory or security standard.
+## Status and claim boundaries
+
+UMAF is enterprise-oriented guidance and starter controls. It is not an audit opinion, certification, penetration test, legal interpretation, regulatory compliance attestation, or guarantee that a deployment is secure.
 
 ## Readiness domains
-1. **Governance:** accountable owners, documented policies, change control, risk acceptance, and periodic review.
-2. **Identity and access:** authenticated identities, least privilege, scoped credentials, revocation, and separation of duties.
-3. **Data protection:** classification, minimization, regional constraints, retention, deletion, and provider review.
-4. **Operational resilience:** bounded retries, recovery, backup, incident response, and emergency stop.
-5. **Quality assurance:** evaluation datasets, regression gates, independent review, and measurable acceptance criteria.
-6. **Observability:** traces, metrics, audit events, redaction, and alert ownership.
-7. **Supply chain:** reviewed skills, tools, MCP servers, scripts, dependencies, and model/provider changes.
-8. **Human oversight:** approvals for consequential actions and clear escalation paths.
 
-## Evidence expectations
-A readiness review SHOULD link each control to an owner, implementation location, test or evidence artifact, review date, and known gap. A written policy alone is not proof of enforcement.
+| Domain | Required operational evidence |
+|---|---|
+| Governance | Accountable owners, approved policies, decision records, periodic control review |
+| Identity/access | Authenticated identities, scoped permissions, delegation limits, revocation tests |
+| Data protection | Classification, provider approval, region, minimization, retention, deletion tests |
+| Runtime safety | Sandbox, network/filesystem restrictions, quotas, approval gates, emergency stop |
+| Supply chain | Reviewed dependencies, skills, MCP servers, tool publisher/version records |
+| Quality assurance | Evaluation dataset, acceptance thresholds, regression and adversarial test results |
+| Observability | Trace correlation, metrics, redaction, audit events, alert ownership |
+| Resilience | Retry budgets, idempotency, checkpoint/recovery, backups, incident exercises |
+| Human oversight | Named approval authority, clear escalation, independent review for critical changes |
+| Change control | Versioned config, staged rollout, rollback evidence, migration records |
 
-## Deployment profile
-Before production use, record deployment scope, data classes, users, providers, agent runtimes, enabled tools, regions, risk acceptance, operational contacts, and rollback procedure.
+## Evidence record
 
-## Claims
-Do not claim certification or regulatory compliance based solely on using UMAF. Organizations must assess applicable obligations and obtain qualified independent advice where needed.
+For each control capture control ID, owner, deployment scope, implementation location, test procedure, expected result, actual result, evidence artifact, review date, and open gaps. A policy document alone is not evidence that the control is enforced.
+
+## Production gate
+
+A deployment is not production-ready until high/critical risks are accepted by an accountable human, critical security tests pass, data flows are approved, external side effects are governed, and monitoring/incident response are staffed.
+
+## Compliance claims
+
+Map applicable legal/regulatory obligations separately. Do not claim certification or compliance merely because a system uses UMAF or passes this repository's validator.

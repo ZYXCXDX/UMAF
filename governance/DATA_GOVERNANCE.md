@@ -1,21 +1,28 @@
 # Data Governance
 
-## Data handling objectives
-Collect and expose only data necessary for the task. Define classification, ownership, purpose, access, retention, deletion, and permitted processing locations.
+## Governance record
 
-## Suggested classification levels
-- **Public:** approved for unrestricted disclosure.
-- **Internal:** non-public operational information.
-- **Confidential:** sensitive business, project, or customer information.
-- **Restricted:** credentials, regulated data, highly sensitive personal data, or material that requires exceptional handling.
+Every data source and persisted store must have an owner, purpose, classification, lawful/approved basis where applicable, location, allowed consumers, retention period, deletion procedure, and audit requirements.
 
-Classification labels are illustrative; adopt the taxonomy required by the organization and applicable law.
+## Processing lifecycle
 
-## Agent processing
-Before sending data to a provider or tool, verify purpose, authorization, provider terms, region requirements, retention behavior, and whether redaction or local processing is possible.
+1. **Collect:** obtain only task-relevant information from an authorized source.
+2. **Classify:** apply the organization's data classification scheme.
+3. **Minimize:** redact fields not required for the task.
+4. **Route:** select only approved providers, agents, tools, and regions.
+5. **Process:** validate access at every boundary and preserve provenance.
+6. **Persist:** store only in an approved namespace with retention metadata.
+7. **Review:** correct stale or inaccurate data and reevaluate access.
+8. **Delete:** propagate deletion to active stores, indexes, caches, logs, and derived artifacts according to policy.
 
-## Memory and logs
-Do not retain data merely because it appeared in a conversation. Memory and telemetry require a defined purpose and retention period. Secrets and unnecessary personal data MUST be excluded.
+## Agent and provider processing
 
-## Deletion
-Define deletion propagation across primary stores, caches, vector indexes, logs, backups, and derived artifacts. Document limitations where immediate physical deletion is not possible.
+Before external processing, verify purpose, authorization, provider terms, data region, retention behavior, training use, subprocessor exposure, and whether local processing or redaction is feasible.
+
+## Memory and telemetry
+
+Do not retain data merely because it appeared in a conversation. Memory and telemetry require a defined purpose and retention period. Secrets and unnecessary personal data MUST be excluded. Trace IDs should be used instead of raw identifiers where practical.
+
+## Deletion evidence
+
+A deletion record should contain data/record IDs, store locations, requester/approver, timestamp, result, and limitations. It must not copy the deleted sensitive payload into the audit record.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umaf.dev/schemas/memory-record.schema.json",
+  "title": "UMAF Governed Memory Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "memory_id", "namespace", "owner", "purpose", "classification", "source", "created_at", "retention_policy", "status"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "memory_id": {"type": "string", "minLength": 1},
+    "namespace": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 10},
+    "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "source": {"type": "object", "required": ["type", "reference"], "properties": {"type": {"type": "string"}, "reference": {"type": "string"}, "retrieved_at": {"type": "string", "format": "date-time"}}, "additionalProperties": false},
+    "content_reference": {"type": "string"},
+    "summary": {"type": "string"},
+    "verification": {"enum": ["unverified", "verified", "disputed", "stale"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": ["string", "null"], "format": "date-time"},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
+    "retention_policy": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proposed", "active", "expired", "deleted", "held"]}
+  }
+}

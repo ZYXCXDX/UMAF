@@ -1,33 +1,31 @@
 # Changelog
 
-All notable changes to UMAF documentation, schemas, templates, validation utilities, and examples are recorded here.
+All material changes to UMAF contracts, schemas, configuration, skills, adapters, and operational guidance are recorded here. Dates use YYYY-MM-DD.
 
-The format follows a simplified Keep a Changelog structure. Dates use YYYY-MM-DD.
+## Unreleased — Repository hardening and operational completeness
 
-## Unreleased
+### Canonical configuration
+- Replaced tutorial-named configuration with canonical agent registry, provider, runtime, and workflow YAML.
+- Added JSON Schema contracts for registry, agent, providers, runtime, workflow, task, handoff, tool, memory record, and audit event.
+- Added cross-file checks for duplicate agent/provider/step IDs, permission profiles, skill references, workflow agent references, dependency validity, and cycles.
 
-### Added
-- Provider-neutral core foundations, canonical terminology, portability levels, and interoperability guidance.
-- Agent specification, lifecycle, role catalog, registry guidance, and reusable agent templates.
-- Orchestration, task, routing, handoff, scheduling, concurrency, and failure-recovery contracts.
-- Skill governance and skill authoring templates.
-- Memory governance, context management, retention, and privacy guidance.
-- Provider abstraction, model capability records, routing, and failover guidance.
-- Tool contracts, tool governance, and MCP integration guidance.
-- Workflow design and example configuration.
-- Security, access control, data classification, risk management, change control, and enterprise-readiness guidance.
-- Observability, service objectives, evaluation, red-team testing, and testing baselines.
-- JSON Schemas for agent profiles, tasks, and handoffs.
-- Platform adapter notes and a compatibility matrix.
-- Repository validation utility and GitHub Actions validation workflow.
-- Onboarding, operations, versioning, contribution, and architecture decision documentation.
+### Complete operating assets
+- Added a usable Agent Skill package for structured research.
+- Added complete agent role profiles and populated task, handoff, workflow, and architecture-decision records.
+- Expanded security, data governance, memory, audit, incident response, operations, evaluation, and runtime adapter procedures.
+- Added root context entry points for Codex-compatible AGENTS.md, Claude Code, and Gemini CLI.
 
-### Changed
-- Updated the root README and onboarding guide for the Comprehensive + Enterprise-oriented scope.
-- Aligned both agent registry examples with the agent profile schema.
+### Quality gates
+- Repository validation rejects duplicate YAML keys, invalid schemas/configuration, broken local Markdown links, unfinished markers, and configured secret patterns.
+- GitHub Actions runs repository validation on main-branch pushes and pull requests.
+- Worked scenarios remain distinct from canonical runtime configuration.
 
-### Notes
-- UMAF is a documentation, schema, and starter-framework project; it is not an executable runtime.
-- Enterprise-oriented guidance is not an audit, certification, or compliance attestation.
-- Runtime compatibility must be verified against exact platform versions.
-- No open-source license has been selected.
+### Compatibility and assurance
+- Compatibility statements distinguish documentary mapping from schema validation and runtime testing.
+- Enterprise readiness is guidance and an evidence model, not a certification or compliance attestation.
+- Provider credentials remain environment- or secret-manager-bound and are never stored in repository configuration.
+
+### Scope
+- UMAF is a portable framework repository, not a hosted agent runtime.
+- Provider and platform behavior must be tested in the consuming runtime.
+- No open-source license has been granted.

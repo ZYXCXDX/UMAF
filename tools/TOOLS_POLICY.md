@@ -1,21 +1,28 @@
 # Tool Governance Policy
 
-## Tool definition
-Every tool SHOULD declare a stable ID, purpose, owner, input schema, output schema, side-effect classification, permission requirements, timeout, retry behavior, and audit behavior.
-
 ## Risk classes
-- **T0 — Read-only:** retrieve non-sensitive information.
-- **T1 — Bounded write:** modify an explicitly scoped workspace resource.
-- **T2 — External side effect:** send, publish, deploy, purchase, or change an external system.
-- **T3 — High impact:** destructive, financial, security-sensitive, or difficult-to-reverse operations.
 
-Risk class is contextual. A read operation on restricted data may still be high risk.
+| Class | Meaning | Minimum control |
+|---|---|---|
+| T0 | Read-only access to public/non-sensitive data | Auth, scope, output validation, rate limit |
+| T1 | Bounded write to a scoped workspace | T0 plus path/resource allowlist, diff/checkpoint |
+| T2 | External side effect such as send, publish, purchase, or deploy | T1 plus idempotency, audit, explicit approval policy |
+| T3 | Destructive, financial, security-sensitive, privileged, or difficult-to-reverse action | Strong human approval, independent verification, rollback/reconciliation plan |
 
-## Execution requirements
-Validate arguments, authorize the subject and resource, enforce quotas/timeouts, sanitize outputs, and log a safe event. Use idempotency controls for retryable side effects.
+Risk classification is contextual. A read operation on restricted data can be high risk.
 
-## Human approval
-T2 and T3 actions SHOULD require an explicit approval policy; T3 actions generally require human approval and independent verification.
+## Default policy
+
+Deny by default. Allow only named tools and operations for the active task. Scope access to the narrowest resource and time window. A role, skill, model, or tool description does not grant permission.
+
+## Execution controls
+
+Validate arguments and outputs, enforce quotas/timeouts, sanitize errors, restrict network/filesystem access, bind credentials at runtime, and emit audit events. Prevent an agent from calling an unlisted tool or changing its own permission profile.
+
+## Approval
+
+T2 requires an explicit approval rule and human authorization where the action is externally visible. T3 requires human approval and independent verification except under a documented emergency policy.
 
 ## Tool lifecycle
-Review, test, approve, register, monitor, rotate credentials, suspend, and retire. Reassess after tool version or permission changes.
+
+Review publisher/source, versions, dependencies, capabilities, data handling, and side effects before onboarding. Reassess after upgrades. Suspend immediately on suspected compromise. Retire tools by disabling discovery, revoking credentials, and preserving audit history.

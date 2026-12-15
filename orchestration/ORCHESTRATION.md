@@ -1,20 +1,42 @@
-# Orchestration
+# Orchestration Contract
+
+## Purpose
+
+Orchestration controls the lifecycle of tasks, agents, dependencies, handoffs, approvals, and completion. It is a runtime responsibility; this document defines portable behavior that consuming runtimes must implement.
 
 ## Responsibilities
-The orchestrator owns task decomposition, assignment, dependency tracking, handoff coordination, completion checks, and escalation. It should not silently expand the permissions of worker agents.
 
-## Assignment considerations
-Consider task type, required capability, runtime compatibility, current workload, data access, risk, cost, latency, and availability. Use deterministic policy where possible and record the reason for consequential assignments.
+The orchestrator MUST:
+- Normalize a request into a versioned task and acceptance criteria.
+- Classify risk, data, dependencies, and required capabilities.
+- Filter candidates by lifecycle status, capability, authorization, data class, runtime/provider constraints, and availability.
+- Assign bounded work and minimum necessary context.
+- Track durable task/workflow state, deadlines, cancellation, and retry budget.
+- Validate outputs against schemas and acceptance criteria.
+- Escalate policy conflicts, ambiguity, repeated failures, and high-impact actions.
+- Return a completion report with artifacts, evidence, and limitations.
+
+## Execution sequence
+
+1. Intake and classify.
+2. Decompose into a dependency graph.
+3. Validate agent/tool eligibility and route each task.
+4. Execute sequential or independent tasks under resource limits.
+5. Validate each output and record state.
+6. Hand off to the next owner with a structured payload.
+7. Perform independent review/testing where required.
+8. Obtain human approval for gated side effects.
+9. Reconcile all task states and produce final outcome.
 
 ## Coordination patterns
-- **Sequential:** one agent's output becomes the next agent's input.
-- **Parallel fan-out:** independent subtasks execute concurrently.
-- **Review loop:** work returns to an implementer after findings.
-- **Hierarchical:** a coordinator delegates to sub-coordinators.
-- **Human approval gate:** execution pauses until an authorized person approves.
 
-## Completion
-A task is complete only when its acceptance criteria are satisfied or an authorized human accepts a documented exception. Model confidence alone is not sufficient evidence of completion.
+- **Sequential pipeline:** dependent tasks run in explicit order.
+- **Parallel fan-out/fan-in:** only independent tasks run concurrently; fan-in validates all required results.
+- **Plan-and-execute:** planner produces a bounded graph; workers execute nodes.
+- **Review loop:** implementer receives findings; retries are limited and acceptance criteria remain stable.
+- **Hierarchical delegation:** coordinators delegate bounded subtasks without exceeding their permissions.
+- **Human gate:** a workflow waits for an authorized approver before a consequential action.
 
-## Failure handling
-Use bounded retries, explicit timeouts, idempotency where possible, and escalation. Avoid infinite agent-to-agent loops.
+## Invariants
+
+Every task has an owner and acceptance criteria. Concurrent writes require locking/version checks. Agent output is untrusted until validated. Completion requires evidence. Retries are bounded. Permissions are never expanded implicitly. All side effects are attributable and auditable.
